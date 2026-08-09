@@ -1,0 +1,233 @@
+/* Estilos do Heads-Up Display */
+#hud { position: fixed; top: 22px; left: 22px; color: #f8f3dd; text-shadow: 0 2px 3px #162330; pointer-events: none; }
+#hud h1 { margin: 0 0 6px; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; }
+#hud p { margin: 0; color: #d7e2d3; font-size: 13px; }
+
+#tag { position: fixed; right: 22px; bottom: 20px; color: #d7e2d3; font-size: 12px; opacity: .85; pointer-events: none; }
+
+#hud-right {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+  user-select: none;
+}
+
+#stamina {
+  width: 340px;
+  height: 10px;
+  background: rgba(22,35,48,.6);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+#stamina-fill {
+  height: 100%;
+  width: 100%;
+  background: #e6c13d;
+  border-radius: 4px;
+  transition: width .12s linear, background .2s;
+}
+
+#stats {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+}
+
+.stat-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 46px;
+}
+
+.stat-label {
+  font-size: 8px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(215,226,211,.55);
+  text-align: center;
+}
+
+/* Ícones (PNG) das stats: mantêm a arte original; o estado é indicado por
+   um glow colorido ao redor + cor da porcentagem ao lado. */
+.stat-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.35));
+  transition: filter .3s ease;
+}
+
+/* Porcentagem ao lado do ícone */
+.stat-pct {
+  min-width: 30px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px rgba(0,0,0,.85);
+  transition: color .3s ease;
+}
+
+/* Estado bom: brilho verde ao redor do ícone */
+.stat-icon.state-good { filter: drop-shadow(0 0 4px rgba(124,217,124,.95)) drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+.stat-icon.state-warn { filter: drop-shadow(0 0 4px rgba(230,193,61,.95)) drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+.stat-icon.state-crit { filter: drop-shadow(0 0 4px rgba(224,101,90,.95)) drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+
+.stat-pct.state-good { color: #7cd97c; }
+.stat-pct.state-warn { color: #e6c13d; }
+.stat-pct.state-crit { color: #e0655a; }
+
+/* Test Controls */
+#test-controls {
+  position: fixed;
+  left: 22px;
+  bottom: 22px;
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+#test-controls button {
+  background: rgba(22,35,48,.8);
+  border: 1px solid rgba(255,255,255,.25);
+  color: #f8f3dd;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: Inter, Arial, sans-serif;
+}
+
+#test-controls button:hover {
+  background: rgba(22,35,48,.95);
+  border-color: rgba(255,255,255,.5);
+}
+
+/* Tela de morte (aparece quando o sangue do player zera) */
+#death-screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 40%, rgba(30,6,6,.55), rgba(10,2,2,.88));
+  z-index: 100;
+}
+
+#death-screen.visible {
+  display: flex;
+}
+
+.death-box {
+  text-align: center;
+  color: #f8f3dd;
+  text-shadow: 0 2px 6px #000;
+}
+
+.death-box h2 {
+  margin: 0 0 18px;
+  font-size: 44px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #e0655a;
+}
+
+#btn-respawn {
+  background: rgba(22,35,48,.9);
+  border: 1px solid rgba(255,255,255,.3);
+  color: #f8f3dd;
+  padding: 12px 22px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: Inter, Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+#btn-respawn:hover {
+  background: rgba(22,35,48,1);
+  border-color: rgba(255,255,255,.6);
+}
+
+#inventory-screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 10, 16, .72);
+  z-index: 90;
+  pointer-events: auto;
+}
+
+#inventory-screen.visible { display: flex; }
+
+.inventory-panel {
+  width: min(440px, calc(100vw - 32px));
+  padding: 22px;
+  color: #f8f3dd;
+  background: rgba(22,35,48,.96);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 8px;
+  box-shadow: 0 18px 55px rgba(0,0,0,.55);
+}
+
+.inventory-panel h2 { margin: 0; letter-spacing: .1em; text-transform: uppercase; }
+.inventory-panel p { margin: 6px 0 16px; color: #b9c7bd; font-size: 12px; }
+
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(2, 58px);
+  gap: 6px;
+  position: relative;
+}
+
+.inventory-slot, .inventory-item {
+  min-width: 0;
+  border-radius: 5px;
+}
+
+.inventory-slot { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); }
+
+.inventory-item {
+  border: 1px solid color-mix(in srgb, var(--item-color) 75%, white);
+  background: color-mix(in srgb, var(--item-color) 30%, #162330);
+  color: #fff;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  text-shadow: 0 1px 2px #000;
+}
+
+.inventory-item:hover { filter: brightness(1.25); }
+
+.inventory-item img {
+  display: block;
+  width: 70%;
+  height: 70%;
+  margin: 3px auto 0;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.inventory-item span {
+  display: block;
+  overflow: hidden;
+  font-size: 9px;
+  line-height: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}

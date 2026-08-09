@@ -1,0 +1,136 @@
+=====================================================================
+  KayKit Character Animations 1.1 — RIG_MEDIUM · lista de movimentos
+=====================================================================
+
+Pack: assets/KayKit_Character_Animations_1.1/
+Clips: Animations/gltf/Rig_Medium/*.glb  (rig: root / hips / spine / ...)
+Modelo da rig: Mannequin Character/characters/Mannequin_Medium.glb
+
+Cada .glb é um container de animações sem malha (skinned: 0):
+só clips + esqueleto. Para usar: carregar como 'container' e tocar
+via entity.anim.assignAnimation(clipName, clipResource, speed, loop).
+
+---------------------------------------------------------------------
+ 1. MOVIMENTOS BÁSICOS (Rig_Medium_MovementBasic.glb) — 10 clips
+---------------------------------------------------------------------
+  Walking_A           -> caminhada normal (passo largo)
+  Walking_B           -> caminhada normal (passo curto)
+  Walking_C           -> caminhada descontraída
+  Running_A           -> corrida padrão
+  Running_B           -> corrida rápida / sprint
+  Jump_Start          -> decolagem do pulo
+  Jump_Idle           -> queda / suspenso no ar
+  Jump_Land           -> aterrissagem
+  Jump_Full_Long      -> pulo completo (longo)
+  Jump_Full_Short     -> pulo completo (curto)
+
+  CONTROLA SUGERIDA
+  -----------------
+  parado              -> Idle_A / Idle_B
+  andando             -> Walking_A (B/C alternadas por batelada)
+  correndo            -> Running_A  (sprint: Running_B)
+  pulo subindo        -> Jump_Start
+  no ar / queda       -> Jump_Idle
+  pouso               -> Jump_Land
+  pulo completo       -> Jump_Full_Short (padrão) / Jump_Full_Long (rápido)
+
+---------------------------------------------------------------------
+ 2. MOVIMENTO AVANÇADO (Rig_Medium_MovementAdvanced.glb) — 12 clips
+---------------------------------------------------------------------
+  Sneaking           - passo furtivo (modo sigilo)
+  Crawling           - rastejando (corpo baixo, em movimento)
+  Crouching          - agachado parado (postura baixa)
+  Walking_Backwards  - andar para trás
+  Running_Strafe_Left    - correr de lado (esquerda)
+  Running_Strafe_Right   - correr de lado (direita)
+  Running_HoldingBow     - correr segurando arco
+  Running_HoldingRifle   - correr segurando rifle
+  Dodge_Forward      - esquiva para frente
+  Dodge_Backward     - esquiva para trás
+  Dodge_Left         - esquiva para a esquerda
+  Dodge_Right        - esquiva para a direita
+
+  CONTROTO SUGERIDA
+  -----------------
+  C parado            -> Crouching
+  B (rastejar toggle) -> Crawling
+  Tecla furtiva       -> Sneaking (ex.: Ctrl + WASD)
+  S (sem tecla frente)-> Walking_Backwards
+  strafe lateral      -> Running_Strafe_Left / _Right
+  esquiva             -> Dodge_* (Q/E ou duplo toque WASD)
+
+---------------------------------------------------------------------
+ 3. COMBATE CORPO A CORPO (Rig_Medium_CombatMelee.glb) — 21 clips
+---------------------------------------------------------------------
+  Melee_1H_Attack_Chop              - machado, 1 mão
+  Melee_1H_Attack_Slice_Diagonal   - corte diagonal
+  Melee_1H_Attack_Slice_Horizontal - corte horizontal
+  Melee_1H_Attack_Stab             - estocada
+  Melee_1H_Attack_Jump_Chop        - golpe em pulo
+  Melee_2H_Attack_Chop / Slice / Stab / Spin / Spinning
+  Melee_2H_Idle                    - postura 2 mãos
+  Melee_Block / Blocking / Block_Attack / Block_Hit
+  Melee_Dualwield_Attack_Chop / Slice / Stab
+  Melee_Unarmed_Attack_Punch_A / Attack_Kick
+  Melee_Unarmed_Idle               - postura desarmado
+
+---------------------------------------------------------------------
+ 4. COMBATE À DISTÂNCIA (Rig_Medium_CombatRanged.glb) — 19 clips
+---------------------------------------------------------------------
+  Ranged_1H_Aiming / Reload / Shoot / Shooting  (pistola/revólver)
+  Ranged_2H_Aiming / Reload / Shoot / Shooting  (rifle/espingarda)
+  Ranged_Bow_Idle / Aiming_Idle / Draw / Draw_Up / Release / Release_Up
+  Ranged_Magic_Raise / Shoot / Spellcasting / Spellcasting_Long / Summon
+
+---------------------------------------------------------------------
+ 5. GERAL (Rig_Medium_General.glb) — 14 clips
+---------------------------------------------------------------------
+  Idle_A / Idle_B       - parado (normal / variante)
+  Hit_A / Hit_B         - reação a dano
+  Death_A / Death_A_Pose / Death_B / Death_B_Pose
+  Interact              - interagir (portas, NPCs)
+  PickUp                - pegar item
+  Throw                 - arremessar
+  Use_Item              - usar item
+  Spawn_Air / Spawn_Ground
+  T-Pose                - pose de origem (referência)
+
+---------------------------------------------------------------------
+ 6. SIMULACÃO (Rig_Medium_Simulation.glb) — 13 clips
+---------------------------------------------------------------------
+  Cheering / Waving / Sit_Ups / Push_Ups
+  Lie_Down / Lie_Idle / Lie_StandUp
+  Sit_Chair_Down / Sit_Chair_Idle / Sit_Chair_StandUp
+  Sit_Floor_Down / Sit_Floor_Idle / Sit_Floor_StandUp
+
+---------------------------------------------------------------------
+ 7. ESPECIAL (Rig_Medium_Special.glb) — 14 clips
+---------------------------------------------------------------------
+  Skeleton_Awaken_Floor / _Long
+  Skeletons_Awaken_Standing / Skeletons_Idle
+  Skeletons_Taunt / Skeletons_Walking
+  Skeletons_Death / Death_Pose / Death_Resurrect
+  Skeletons_Inactive_Floor_Pose / Standing_Pose
+  Skeletons_Spawn_Ground
+  EXPERIMENTAL_Medium_Transform
+
+---------------------------------------------------------------------
+ VALOR TOTAL: 113 clips
+---------------------------------------------------------------------
+
+NOTA DE COMPATIBILIDADE (IMPORTANTE)
+------------------------------------
+O modelo atual do player (Characters_Shaun.gltf, kit Zombie
+Apocalypse) usa uma rig com nomes DIFERENTES (CharacterArmature:
+Root/Body/Hips/UpperLeg.L/PoleTarget.L/...). Os clips do KayKit
+assumem a rig Rig_Medium (root/hips/spine/chest/upperarm.l/...).
+Por isso as animações novas NÃO podem ser aplicadas direto ao Shaun:
+o modelo do jogador precisará ser trocado para o
+Mannequin_Medium.glb (mesma pasta do pack) para aproveitar os 113
+clips — ou fazer um reb-rig dos ossos (mais trabalhoso).
+
+VANTAGENS para o nosso player:
+- Crouching/Sneaking/Crawling reais (hoje "duck" é só squash de escala)
+- Walking_Backwards + strafe com animação própria
+- T-Pose de referência + hit A/B com reações distintas
+- locomoção Running_A/B melhora a cadência do passo atual

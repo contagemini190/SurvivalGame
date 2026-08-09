@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Survival Web MMO</title>
+    <script src="https://code.playcanvas.com/playcanvas-stable.min.js"></script>
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/hud.css" />
+    <link rel="stylesheet" href="./css/inventory.css" />
+  </head>
+  <body>
+    <canvas id="application"></canvas>
+
+    <div id="hud">
+      <h1>Sobrevivência</h1>
+      <p>WASD / setas: mover · Shift (segurar): correr · Espaço: pular</p>
+    </div>
+
+    <div id="hud-right">
+      <div id="stamina">
+        <div id="stamina-fill"></div>
+      </div>
+      <div id="stats">
+        <div class="stat-row" id="row-energy">
+          <span class="stat-label">Fome</span>
+          <img class="stat-icon" id="icon-energy" src="/assets/icons/fome%20.png" alt="Fome" />
+          <span class="stat-pct" id="pct-energy">--</span>
+        </div>
+        <div class="stat-row" id="row-blood">
+          <span class="stat-label">VIDA</span>
+          <img class="stat-icon" id="icon-blood" src="/assets/icons/vida%20(1)%20.png" alt="VIDA" />
+          <span class="stat-pct" id="pct-blood">--</span>
+        </div>
+        <div class="stat-row" id="row-hydration">
+          <span class="stat-label">Hidratação</span>
+          <img class="stat-icon" id="icon-hydration" src="/assets/icons/hidra.png" alt="Hidratação" />
+          <span class="stat-pct" id="pct-hydration">--</span>
+        </div>
+        <div class="stat-row" id="row-health">
+          <span class="stat-label">Saúde</span>
+          <img class="stat-icon" id="icon-health" src="/assets/icons/saude%20.png" alt="Saúde" />
+          <span class="stat-pct" id="pct-health">--</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="death-screen">
+      <div class="death-box">
+        <h2>Você morreu</h2>
+        <button id="btn-respawn">Sobreviver de novo</button>
+      </div>
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

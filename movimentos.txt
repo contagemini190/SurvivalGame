@@ -1,0 +1,90 @@
+MOVIMENTOS DO PLAYER — RELAÇÃO DE ANIMAÇÕES (KayKit_Character_Animations_1.1)
+===============================================================================
+Modelo do jogador: assets/models/Mannequin_Medium.glb  (rig: Rig_Medium)
+Clips carregados: 5 arquivos Rig_Medium_*.glb (MovementBasic, MovementAdvanced,
+                   CombatMelee, CombatRanged, General) -> 81 animações no total.
+
+Os clips do KayKit são "in place" (root motion zerado): o deslocamento vem 100%
+do script PlayerMovement; a animação só dá a pose/cadência.
+
+ESTADO DO JOGO         | CLIP KAYKIT USADO      | ARQUIVO
+------------------------|------------------------|------------------------
+Idle (parado)           | Idle_A                 | Rig_Medium_General
+Walk (andar)            | Walking_A              | Rig_Medium_MovementBasic
+Run (correr)            | Running_B              | Rig_Medium_MovementBasic
+Agachado parado (C)     | Crouching (congela)    | Rig_Medium_MovementAdvanced
+Agachado andando (C+WASD)| Sneaking              | Rig_Medium_MovementAdvanced
+Pulo - decolagem        | Jump_Start             | Rig_Medium_MovementBasic
+Pulo - no ar            | Jump_Idle              | Rig_Medium_MovementBasic
+Pulo - aterrissagem     | Jump_Land              | Rig_Medium_MovementBasic
+Andar de costas (S)   | Walking_Backwards       | Rig_Medium_MovementAdvanced
+Esquiva trás (S+Shift)| Dodge_Backward          | Rig_Medium_MovementAdvanced
+(Esquivas frentE/lat/  | (de esquiva no kit,      | Rig_Medium_MovementAdvanced
+ direitas desativadas)|  sem uso por ora)        |
+Hit (sofre dano)      | Hit_A                  | Rig_Medium_General
+(Pose de referência)    | T-Pose                 | (qualquer arquivo)
+
+NOTAS:
+- Running_A callaps da malha (ossos vão a 0) -> usar Running_B (mesma cadência).
+- Jump_Full_Long/Short são um pulo COMPLETO (não-loop); o "no ar" usa Jump_Idle.
+- Crouching é um ciclo de passada agachada: ao agachar parado congelamos o
+  clipe em ~0.26s (pose agachada) para não "caminhar no lugar".
+- Clips do kit são "in place": root motion zerado; deslocamento vem do script.
+
+CONTROLES ATUAIS
+  WASD/Setas  mover        Shift   correr (gasta stamina)
+  Space       pular        C       agachar/levantar (toggle)
+  Agachado + WASD => sneak lento (velocidade * 0.5)
+  S           andar de costas (Walking_Backwards; não corre)
+  S + Shift   esquiva para trás (dash, custa 50% da stamina,
+              i-frames ~0.35s durante a esquiva)
+
+VELOCIDADES (ajuste da cadência do clipe em PlayerAnimation.js)
+  walk 2.7 m/s | run 4.86 m/s | sneak 1.35 m/s
+
+-------------------------------------------------------------------------------
+CLIPS DISPONÍVEIS NO KIT (para futuras features)
+-------------------------------------------------------------------------------
+Rig_Medium_MovementBasic (11):
+  Jump_Full_Long, Jump_Full_Short, Jump_Idle, Jump_Land, Jump_Start,
+  Running_A, Running_B, T-Pose, Walking_A, Walking_B, Walking_C
+
+Rig_Medium_MovementAdvanced (13):
+  Crawling, Crouching, Dodge_Backward, Dodge_Forward, Dodge_Left,
+  Dodge_Right, Running_HoldingBow, Running_HoldingRifle,
+  Running_Strafe_Left, Running_Strafe_Right, Sneaking, T-Pose,
+  Walking_Backwards
+
+Rig_Medium_CombatMelee (22):
+  Melee_1H_Attack_Chop, Melee_1H_Attack_Jump_Chop, Melee_1H_Attack_Slice_Diagonal,
+  Melee_1H_Attack_Slice_Horizontal, Melee_1H_Attack_Stab, Melee_2H_Attack_Chop,
+  Melee_2H_Attack_Slice, Melee_2H_Attack_Spin, Melee_2H_Attack_Spinning,
+  Melee_2H_Attack_Stab, Melee_2H_Idle, Melee_Block, Melee_Block_Attack,
+  Melee_Block_Hit, Melee_Blocking, Melee_Dualwield_Attack_Chop,
+  Melee_Dualwield_Attack_Slice, Melee_Dualwield_Attack_Stab,
+  Melee_Unarmed_Attack_Kick, Melee_Unarmed_Attack_Punch_A,
+  Melee_Unarmed_Idle, T-Pose
+
+Rig_Medium_CombatRanged (20):
+  Ranged_1H_Aiming, Ranged_1H_Reload, Ranged_1H_Shoot, Ranged_1H_Shooting,
+  Ranged_2H_Aiming, Ranged_2H_Reload, Ranged_2H_Shoot, Ranged_2H_Shooting,
+  Ranged_Bow_Aiming_Idle, Ranged_Bow_Draw, Ranged_Bow_Draw_Up, Ranged_Bow_Idle,
+  Ranged_Bow_Release, Ranged_Bow_Release_Up, Ranged_Magic_Raise,
+  Ranged_Magic_Shoot, Ranged_Magic_Spellcasting, Ranged_Magic_Spellcasting_Long,
+  Ranged_Magic_Summon, T-Pose
+
+Rig_Medium_General (15):
+  Death_A, Death_A_Pose, Death_B, Death_B_Pose, Hit_A, Hit_B, Idle_A,
+  Idle_B, Interact, PickUp, Spawn_Air, Spawn_Ground, T-Pose, Throw, Use_Item
+
+-------------------------------------------------------------------------------
+IDEIAS PARA MELHORAR A MOVIMENTAÇÃO (clips já prontos no kit)
+-------------------------------------------------------------------------------
+- Andar de costas        -> Walking_Backwards        (implementado: S)
+- Strafe correndo L/R    -> Running_Strafe_Left/Right
+- Correr segurando arma  -> Running_HoldingBow / Running_HoldingRifle
+- Esconder-se rastejando -> Crawling
+- Dodge (esquiva)        -> Dodge_Backward (implementado: S+Shift; os outros
+                            Dodge_Forward/Left/Right ficam disponíveis no kit)
+- Ataques: melee/1H/2H/duplo e ranged (bow/1H/2H/magic) prontos acima.
+- Idle alternado         -> Idle_B (respiração/look around) ao ficar parado.

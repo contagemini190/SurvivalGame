@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "outDir": "./dist"
+  },
+  "include": [
+    "js/**/*",
+    "core/**/*",
+    "player/**/*",
+    "systems/**/*",
+    "ui/**/*",
+    "world/**/*",
+    "entities/**/*",
+    "utils/**/*"
+  ]
+}
