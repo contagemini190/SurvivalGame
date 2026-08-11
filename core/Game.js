@@ -16,6 +16,7 @@ import HudSystem from '../ui/HudSystem.js';
 import ItemInteractionUI from '../ui/ItemInteractionUI.js';
 import InventorySystem from '../ui/InventorySystem.js';
 import Constants from '../utils/Constants.js';
+import World from '../world/World.js';
 
 export default class Game {
   constructor() {
@@ -33,11 +34,13 @@ export default class Game {
     this.worldItems = [];
     this.chests = [];
     this.isGameOver = false;
+    this.world = null;
   }
 
   start() {
     this.isRunning = true;
     this.engine.init();
+    this.world = new World(this.engine, this.events, this);
     this.time.start();
     this.input.init();
 
@@ -200,6 +203,7 @@ export default class Game {
     app.on('update', (dt) => {
       time.update(performance.now());
       if (this.isGameOver) {
+        this.world.update(dt);
         // Player morto: o mundo continua (zumbis voltam à patrulha pela IA),
         // apenas o controle e a câmera de órbita ficam parados atrás da tela.
         for (const zombie of this.zombies) {
@@ -214,6 +218,7 @@ export default class Game {
         return;
       }
       player.update(dt, time, orbit.yaw);
+      this.world.update(dt);
 
       for (const zombie of this.zombies) {
         zombie.update(dt);
